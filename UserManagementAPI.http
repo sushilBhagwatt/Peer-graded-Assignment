@@ -1,0 +1,153 @@
+@UserManagementAPI_HostAddress = http://localhost:5005
+
+### Get all users
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+
+###
+
+### Get all users with pagination (page 1, 10 items per page)
+GET {{UserManagementAPI_HostAddress}}/api/users?page=1&pageSize=10
+Accept: application/json
+
+###
+
+### Search users by name or email
+GET {{UserManagementAPI_HostAddress}}/api/users?search=john
+Accept: application/json
+
+###
+
+### Get user by ID
+GET {{UserManagementAPI_HostAddress}}/api/users/1
+Accept: application/json
+
+###
+
+### Get user with invalid ID (should return 400)
+GET {{UserManagementAPI_HostAddress}}/api/users/-1
+Accept: application/json
+
+###
+
+### Get non-existent user (should return 404)
+GET {{UserManagementAPI_HostAddress}}/api/users/999
+Accept: application/json
+
+###
+
+### Create a valid user
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "alice.johnson@example.com",
+  "phoneNumber": "+1122334455"
+}
+
+###
+
+### Test validation - Invalid email (should return 400)
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "not-an-email",
+  "phoneNumber": "+1234567890"
+}
+
+###
+
+### Test validation - Empty name (should return 400)
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "test@example.com",
+  "phoneNumber": "+1234567890"
+}
+
+###
+
+### Test validation - Name too short (should return 400)
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "name": "A",
+  "email": "test@example.com",
+  "phoneNumber": "+1234567890"
+}
+
+###
+
+### Test duplicate email (should return 409)
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Duplicate User",
+  "email": "john.doe@example.com"
+}
+
+###
+
+### Test null request body (should return 400)
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+
+null
+
+###
+
+### Update an existing user
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Content-Type: application/json
+
+{
+  "name": "John Doe Updated",
+  "email": "john.updated@example.com",
+  "phoneNumber": "+9999999999"
+}
+
+###
+
+### Update with invalid email (should return 400)
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "invalid-email"
+}
+
+###
+
+### Update non-existent user (should return 404)
+PUT {{UserManagementAPI_HostAddress}}/api/users/999
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com"
+}
+
+###
+
+### Delete a user
+DELETE {{UserManagementAPI_HostAddress}}/api/users/2
+
+###
+
+### Delete with invalid ID (should return 400)
+DELETE {{UserManagementAPI_HostAddress}}/api/users/0
+
+###
+
+### Delete non-existent user (should return 404)
+DELETE {{UserManagementAPI_HostAddress}}/api/users/999
+
+###
